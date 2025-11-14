@@ -24,6 +24,8 @@
         .header { background-color: #1e2a39; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
         .header .logo { font-size: 14px; line-height: 1.2; }
         .header .logo .brand { font-weight: 700; font-size: 18px; letter-spacing: 1px; }
+        /* *** අලුතින් එකතු කල CSS කොටස *** */
+        .header-logo-img { height: 35px; width: auto; }
         .page-content { display: none; height: 100%; }
         .page-content.active { display: flex; flex-direction: column; }
         #dashboard-page .header-icons { display: flex; align-items: center; font-size: 24px; }
@@ -46,6 +48,7 @@
         .side-menu.open { transform: translateX(0); }
         .menu-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; color: #fff; border-bottom: 1px solid #2c3e50; }
         .menu-header .fa-times { font-size: 28px; cursor: pointer; }
+        .menu-logo-img { height: 40px; width: auto; }
         .menu-nav-main { padding: 15px 0; flex-grow: 1;}
         .menu-nav-logout { padding: 15px 0; }
         .menu-section-title { padding: 10px 20px; color: #8a9eb2; font-size: 12px; text-transform: uppercase; font-weight: 500; }
@@ -137,13 +140,13 @@
         
         function populateStaticHTML() {
             document.getElementById('login-page').innerHTML = `<div class="login-container"><div class="logo"><span class="brand">1XBET</span><br><span class="tagline">PARTNERS</span></div><form id="login-form"><div class="login-form-group"><input type="text" id="username" placeholder="Username (Aff ID)" required></div><div class="login-form-group"><input type="password" id="password" placeholder="Password" required></div><button type="submit" class="login-btn">Login</button><p class="error-message" id="error-message">Invalid username or password.</p></form></div>`;
-            document.getElementById('side-menu').innerHTML = `<div class="menu-nav-main"><div class="menu-header"><div class="logo"><span class="brand">1XBET</span><br><span>PARTNERS</span></div><i class="fas fa-times" id="menu-close"></i></div><nav><div class="menu-section-title">Main Menu</div><ul><li><a id="main-page-link"><i class="fas fa-home"></i> Main page</a></li><li><a id="commission-link"><i class="fas fa-dollar-sign"></i> Commission structure</a></li><li><a id="payment-history-link"><i class="fas fa-money-bill-wave"></i> Payment history</a></li></ul><div class="menu-section-title">Marketing</div><ul><li><a id="promo-codes-link"><i class="fas fa-barcode"></i> Promo codes</a></li></ul><div class="menu-section-title">Reports</div><ul><li><a id="summary-link"><i class="fas fa-chart-bar"></i> Summary</a></li></ul></nav></div><div class="menu-nav-logout"><ul><li><a id="logout-link"><i class="fas fa-sign-out-alt"></i> Log out</a></li></ul></div>`;
-            document.getElementById('dashboard-page').innerHTML = `<header class="header"><div class="logo"><span class="brand">1XBET</span><br><span>PARTNERS</span></div><div class="header-icons"><i class="fas fa-user-circle"></i><i class="fas fa-bars" id="menu-toggle"></i></div></header><main class="main-content-area"><div class="stat-card available"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-wallet icon"></i><span>Available to withdraw</span></div></div><div class="stat-card yesterday"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-bolt icon"></i><span>Yesterday</span></div></div><div class="stat-card current-month"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-chart-line icon"></i><span>Current Month</span></div></div><div class="stat-card total"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-check icon"></i><span>Total</span></div></div><a href="#" class="refresh-button" onclick="location.reload(); return false;"><i class="fas fa-sync-alt"></i> Refresh</a></main>`;
+            document.getElementById('side-menu').innerHTML = `<div class="menu-nav-main"><div class="menu-header"><img src="https://i.postimg.cc/rpHkdM7D/1001086538.png" alt="1XBET Partners Logo" class="menu-logo-img"><i class="fas fa-times" id="menu-close"></i></div><nav><div class="menu-section-title">Main Menu</div><ul><li><a id="main-page-link"><i class="fas fa-home"></i> Main page</a></li><li><a id="commission-link"><i class="fas fa-dollar-sign"></i> Commission structure</a></li><li><a id="payment-history-link"><i class="fas fa-money-bill-wave"></i> Payment history</a></li></ul><div class="menu-section-title">Marketing</div><ul><li><a id="promo-codes-link"><i class="fas fa-barcode"></i> Promo codes</a></li></ul><div class="menu-section-title">Reports</div><ul><li><a id="summary-link"><i class="fas fa-chart-bar"></i> Summary</a></li></ul></nav></div><div class="menu-nav-logout"><ul><li><a id="logout-link"><i class="fas fa-sign-out-alt"></i> Log out</a></li></ul></div>`;
+            // *** වෙනස් කරන ලද HTML කොටස ***
+            document.getElementById('dashboard-page').innerHTML = `<header class="header"><img src="https://i.postimg.cc/rpHkdM7D/1001086538.png" alt="1XBET Partners Logo" class="header-logo-img"><div class="header-icons"><i class="fas fa-user-circle"></i><i class="fas fa-bars" id="menu-toggle"></i></div></header><main class="main-content-area"><div class="stat-card available"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-wallet icon"></i><span>Available to withdraw</span></div></div><div class="stat-card yesterday"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-bolt icon"></i><span>Yesterday</span></div></div><div class="stat-card current-month"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-chart-line icon"></i><span>Current Month</span></div></div><div class="stat-card total"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-check icon"></i><span>Total</span></div></div><a href="#" class="refresh-button" onclick="location.reload(); return false;"><i class="fas fa-sync-alt"></i> Refresh</a></main>`;
             document.getElementById('summary-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Summary</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="summary-table"><tbody><tr><td>Currency</td><td>USD</td></tr><tr><td>Impressions</td><td id="summary-impressions">0</td></tr><tr><td>Clicks</td><td id="summary-clicks">0</td></tr><tr><td>Registrations</td><td id="summary-registrations">0</td></tr><tr><td>Registrations with deposits</td><td id="summary-reg-deposits">0</td></tr><tr><td>Profit</td><td id="summary-profit">0.00 $</td></tr><tr><td>RS</td><td>0.00 $</td></tr><tr><td>CPA</td><td>0.00 $</td></tr><tr><td>Commission</td><td id="summary-commission">0.00 $</td></tr></tbody></table></main>`;
             document.getElementById('payment-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Payment History</span><div style="width: 22px;"></div></header><main class="main-content-area"><div class="payment-form"><div class="form-group"><label for="player-id">1XBET Player ID</label><input type="text" id="player-id" placeholder="Enter Player ID"></div><button id="withdraw-button">Commission Withdraw</button><p class="payment-error-message" id="payment-error"></p></div></main>`;
             document.getElementById('profile-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Profile</span><div style="width: 22px;"></div></header><main class="main-content-area"><div class="user-display">Aff ID: <span id="profile-aff-id"></span></div><div class="profile-form"><h3>Contact information</h3><div class="form-group"><label for="profile-first-name">First name *</label><input type="text" id="profile-first-name" disabled></div><div class="form-group"><label for="profile-last-name">Last name *</label><input type="text" id="profile-last-name" disabled></div><div class="form-group"><label for="profile-phone">Phone number</label><input type="text" id="profile-phone" disabled></div><div class="form-group"><label for="profile-email">Email</label><input type="email" id="profile-email" disabled></div><p class="edit-notice">to edit contact details, please contact your manager</p><div class="form-group"><label for="profile-country">Country</label><input type="text" id="profile-country" value="Sri Lanka" disabled></div><div class="form-group"><label for="profile-language">Notifications language</label><input type="text" id="profile-language" value="English" disabled></div></div></main>`;
             document.getElementById('commission-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Commission Structure</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="commission-table"><thead><tr><th></th><th>Currency</th><th>Commission structure</th></tr></thead><tbody><tr class="commission-main-row"><td><span class="toggle-btn" id="toggle-commission-btn">+</span></td><td>USD</td><td>Revenue Share</td></tr><tr class="details-row" id="commission-details-row"><td colspan="3"><div class="details-content"><table><tbody><tr><td>Commission group name:</td><td>USD Default</td></tr><tr><td>Start date:</td><td id="commission-start-date"></td></tr><tr><td>Description:</td><td class="description-text" id="commission-description"></td></tr><tr><td>End date:</td><td></td></tr></tbody></table></div></td></tr></tbody></table></main>`;
-            // *** වෙනස් කළ කොටස: Promo Codes පිටුවට අදාළ HTML එක ***
             document.getElementById('promo-codes-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Promo Codes</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="promo-code-table"><thead><tr><th>Promo Code</th><th></th></tr></thead><tbody id="promo-code-list"><tr><td colspan="2" style="text-align:center; padding: 20px;">No promo codes found.</td></tr></tbody></table></main>`;
         }
 
@@ -294,16 +297,14 @@
                 e.target.classList.toggle('expanded');
             });
 
-            // *** වෙනස් කළ කොටස: Promo Codes පෙන්වන කේතය ***
             document.getElementById('promo-codes-link').addEventListener('click', () => {
                 const promoList = document.getElementById('promo-code-list');
-                // loggedInUser.promoCodes යනු database එකේ ඇති Array එකයි
                 const userPromoCodes = loggedInUser.promoCodes;
 
                 if (userPromoCodes && userPromoCodes.length > 0) {
-                    promoList.innerHTML = ''; // මුලින්ම list එක හිස් කරනවා
+                    promoList.innerHTML = ''; // Clear existing list items
                     userPromoCodes.forEach(code => {
-                        // සෑම code එකකටම අලුත් row එකක් හදනවා
+                        // Create a new row for each promo code
                         promoList.innerHTML += `
                             <tr>
                                 <td>${code}</td>
@@ -314,11 +315,11 @@
                         `;
                     });
                 } else {
-                    // promo codes නැත්නම් පණිවිඩයක් පෙන්වනවා
+                    // Show a message if no promo codes are found
                     promoList.innerHTML = `<tr><td colspan="2" style="text-align:center; padding: 20px;">No promo codes found for this account.</td></tr>`;
                 }
                 
-                // දැන් අලුතින් හදපු හැම copy icon එකකටම click event එකක් දානවා
+                // Add event listeners to the newly created copy icons
                 promoList.querySelectorAll('.copy-icon').forEach(icon => {
                     icon.addEventListener('click', (e) => {
                         const codeToCopy = e.target.getAttribute('data-code');

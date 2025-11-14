@@ -109,12 +109,6 @@
     </div>
     
     <script>
-        /* 
-         * SECURITY WARNING: The current login method is highly insecure. 
-         * Passwords should never be stored or sent in plaintext.
-         * For a production application, use Parse.User.logIn() and store hashed passwords, 
-         * which is the standard and secure method provided by the Parse platform.
-        */
         const APP_ID = "JcbmnFqsJrlJpCTG2yoO8LfmgaPWNJkITMDQQ1Rj";
         const JS_KEY = "V9nyLXqEWh6AGuq5zHx81YkXRz3X4VwUwnVO3T56";
         Parse.initialize(APP_ID, JS_KEY);
@@ -123,15 +117,11 @@
         const SESSION_KEY = '1xbet_partner_session';
         const PartnerAccount = Parse.Object.extend("PartnerAccount");
         
-        // --- CHANGE: Using localStorage for persistent login ---
-        // Using localStorage instead of sessionStorage to keep the user logged in
-        // even after closing the browser tab/window.
         function safeGetStorage(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
         function safeSetStorage(key, value) { try { localStorage.setItem(key, value); } catch (e) { console.warn("Local Storage is not available."); } }
         function safeRemoveStorage(key) { try { localStorage.removeItem(key); } catch (e) {} }
 
         document.addEventListener('DOMContentLoaded', () => {
-            // --- CHANGE: Switched to safeGetStorage ---
             const session = safeGetStorage(SESSION_KEY);
             populateStaticHTML(); 
             if (session) {
@@ -153,7 +143,8 @@
             document.getElementById('payment-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Payment History</span><div style="width: 22px;"></div></header><main class="main-content-area"><div class="payment-form"><div class="form-group"><label for="player-id">1XBET Player ID</label><input type="text" id="player-id" placeholder="Enter Player ID"></div><button id="withdraw-button">Commission Withdraw</button><p class="payment-error-message" id="payment-error"></p></div></main>`;
             document.getElementById('profile-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Profile</span><div style="width: 22px;"></div></header><main class="main-content-area"><div class="user-display">Aff ID: <span id="profile-aff-id"></span></div><div class="profile-form"><h3>Contact information</h3><div class="form-group"><label for="profile-first-name">First name *</label><input type="text" id="profile-first-name" disabled></div><div class="form-group"><label for="profile-last-name">Last name *</label><input type="text" id="profile-last-name" disabled></div><div class="form-group"><label for="profile-phone">Phone number</label><input type="text" id="profile-phone" disabled></div><div class="form-group"><label for="profile-email">Email</label><input type="email" id="profile-email" disabled></div><p class="edit-notice">to edit contact details, please contact your manager</p><div class="form-group"><label for="profile-country">Country</label><input type="text" id="profile-country" value="Sri Lanka" disabled></div><div class="form-group"><label for="profile-language">Notifications language</label><input type="text" id="profile-language" value="English" disabled></div></div></main>`;
             document.getElementById('commission-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Commission Structure</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="commission-table"><thead><tr><th></th><th>Currency</th><th>Commission structure</th></tr></thead><tbody><tr class="commission-main-row"><td><span class="toggle-btn" id="toggle-commission-btn">+</span></td><td>USD</td><td>Revenue Share</td></tr><tr class="details-row" id="commission-details-row"><td colspan="3"><div class="details-content"><table><tbody><tr><td>Commission group name:</td><td>USD Default</td></tr><tr><td>Start date:</td><td id="commission-start-date"></td></tr><tr><td>Description:</td><td class="description-text" id="commission-description"></td></tr><tr><td>End date:</td><td></td></tr></tbody></table></div></td></tr></tbody></table></main>`;
-            document.getElementById('promo-codes-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Promo Codes</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="promo-code-table"><thead><tr><th>Promo Code</th><th></th></tr></thead><tbody id="promo-code-list"></tbody></table></main>`;
+            // *** වෙනස් කළ කොටස: Promo Codes පිටුවට අදාළ HTML එක ***
+            document.getElementById('promo-codes-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Promo Codes</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="promo-code-table"><thead><tr><th>Promo Code</th><th></th></tr></thead><tbody id="promo-code-list"><tr><td colspan="2" style="text-align:center; padding: 20px;">No promo codes found.</td></tr></tbody></table></main>`;
         }
 
         function runLoginLogic() {
@@ -169,12 +160,11 @@
 
                 const query = new Parse.Query(PartnerAccount);
                 query.equalTo("affId", username);
-                query.equalTo("password", password); // INSECURE! See warning at top of script.
+                query.equalTo("password", password); // INSECURE!
 
                 try {
                     const foundUser = await query.first();
                     if (foundUser) {
-                        // --- CHANGE: Switched to safeSetStorage ---
                         safeSetStorage(SESSION_KEY, JSON.stringify({ objectId: foundUser.id }));
                         window.location.reload();
                     } else {
@@ -256,8 +246,7 @@
                 }
                 closeMenu();
             }
-
-            // --- CHANGE: Switched to safeRemoveStorage ---
+            
             function handleLogout() { safeRemoveStorage(SESSION_KEY); window.location.reload(); }
             
             const menuToggle = document.getElementById('menu-toggle');
@@ -305,13 +294,42 @@
                 e.target.classList.toggle('expanded');
             });
 
+            // *** වෙනස් කළ කොටස: Promo Codes පෙන්වන කේතය ***
             document.getElementById('promo-codes-link').addEventListener('click', () => {
                 const promoList = document.getElementById('promo-code-list');
-                promoList.innerHTML = `<tr><td>${loggedInUser.promoCode}</td><td><i class="fas fa-copy copy-icon" data-code="${loggedInUser.promoCode}"></i></td></tr>`;
-                promoList.querySelector('.copy-icon')?.addEventListener('click', (e) => {
-                    const code = e.target.getAttribute('data-code');
-                    navigator.clipboard.writeText(code).then(() => showToast('Promo code copied!'), () => showToast('Failed to copy.'));
+                // loggedInUser.promoCodes යනු database එකේ ඇති Array එකයි
+                const userPromoCodes = loggedInUser.promoCodes;
+
+                if (userPromoCodes && userPromoCodes.length > 0) {
+                    promoList.innerHTML = ''; // මුලින්ම list එක හිස් කරනවා
+                    userPromoCodes.forEach(code => {
+                        // සෑම code එකකටම අලුත් row එකක් හදනවා
+                        promoList.innerHTML += `
+                            <tr>
+                                <td>${code}</td>
+                                <td style="text-align:right;">
+                                    <i class="fas fa-copy copy-icon" data-code="${code}" title="Copy Code"></i>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                } else {
+                    // promo codes නැත්නම් පණිවිඩයක් පෙන්වනවා
+                    promoList.innerHTML = `<tr><td colspan="2" style="text-align:center; padding: 20px;">No promo codes found for this account.</td></tr>`;
+                }
+                
+                // දැන් අලුතින් හදපු හැම copy icon එකකටම click event එකක් දානවා
+                promoList.querySelectorAll('.copy-icon').forEach(icon => {
+                    icon.addEventListener('click', (e) => {
+                        const codeToCopy = e.target.getAttribute('data-code');
+                        navigator.clipboard.writeText(codeToCopy).then(() => {
+                            showToast('Promo code copied!');
+                        }, () => {
+                            showToast('Failed to copy code.');
+                        });
+                    });
                 });
+
                 showPage('promo-codes-page', 'promo-codes-link');
             });
             

@@ -123,12 +123,16 @@
         const SESSION_KEY = '1xbet_partner_session';
         const PartnerAccount = Parse.Object.extend("PartnerAccount");
         
-        function safeGetSession(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
-        function safeSetSession(key, value) { try { sessionStorage.setItem(key, value); } catch (e) { console.warn("Session Storage is not available."); } }
-        function safeRemoveSession(key) { try { sessionStorage.removeItem(key); } catch (e) {} }
+        // --- CHANGE: Using localStorage for persistent login ---
+        // Using localStorage instead of sessionStorage to keep the user logged in
+        // even after closing the browser tab/window.
+        function safeGetStorage(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+        function safeSetStorage(key, value) { try { localStorage.setItem(key, value); } catch (e) { console.warn("Local Storage is not available."); } }
+        function safeRemoveStorage(key) { try { localStorage.removeItem(key); } catch (e) {} }
 
         document.addEventListener('DOMContentLoaded', () => {
-            const session = safeGetSession(SESSION_KEY);
+            // --- CHANGE: Switched to safeGetStorage ---
+            const session = safeGetStorage(SESSION_KEY);
             populateStaticHTML(); 
             if (session) {
                 document.getElementById('login-page').style.display = 'none';
@@ -170,7 +174,8 @@
                 try {
                     const foundUser = await query.first();
                     if (foundUser) {
-                        safeSetSession(SESSION_KEY, JSON.stringify({ objectId: foundUser.id }));
+                        // --- CHANGE: Switched to safeSetStorage ---
+                        safeSetStorage(SESSION_KEY, JSON.stringify({ objectId: foundUser.id }));
                         window.location.reload();
                     } else {
                         errorMsg.style.display = 'block';
@@ -182,23 +187,17 @@
             });
         }
         
-        // MODIFIED: This function now updates Current Month and Total based on calculated commission.
         function updateDashboardStats(user) {
             const formatCurrency = (value) => `$${(value || 0).toFixed(2)}`;
             const dashboardPage = document.getElementById('dashboard-page');
             if (!dashboardPage) return;
 
-            // Calculate the commission value based on profit and commission rate
             const profit = user.profit || 0;
             const commissionRate = user.commission || 0;
             const commissionValue = profit * (commissionRate / 100);
 
-            // Update the dashboard cards
-            // These field names are from your Parse "PartnerAccount" object
             dashboardPage.querySelector('.stat-card.available .stat-amount').textContent = formatCurrency(user.availableWithdrawal);
             dashboardPage.querySelector('.stat-card.yesterday .stat-amount').textContent = formatCurrency(user.yesterdayEarnings);
-            
-            // UPDATE: Current Month and Total now show the calculated commission value
             dashboardPage.querySelector('.stat-card.current-month .stat-amount').textContent = formatCurrency(commissionValue);
             dashboardPage.querySelector('.stat-card.total .stat-amount').textContent = formatCurrency(commissionValue);
         }
@@ -235,11 +234,7 @@
 
                 const updateCurrencyField = (element, value) => {
                     element.textContent = `${value.toFixed(2)} $`;
-                    if (value < 0) {
-                        element.classList.add('negative-value');
-                    } else {
-                        element.classList.remove('negative-value');
-                    }
+                    element.classList.toggle('negative-value', value < 0);
                 };
 
                 updateCurrencyField(profitEl, profit);
@@ -262,7 +257,8 @@
                 closeMenu();
             }
 
-            function handleLogout() { safeRemoveSession(SESSION_KEY); window.location.reload(); }
+            // --- CHANGE: Switched to safeRemoveStorage ---
+            function handleLogout() { safeRemoveStorage(SESSION_KEY); window.location.reload(); }
             
             const menuToggle = document.getElementById('menu-toggle');
             const menuClose = document.getElementById('menu-close');

@@ -24,7 +24,6 @@
         .header { background-color: #1e2a39; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
         .header .logo { font-size: 14px; line-height: 1.2; }
         .header .logo .brand { font-weight: 700; font-size: 18px; letter-spacing: 1px; }
-        /* *** අලුතින් එකතු කල CSS කොටස *** */
         .header-logo-img { height: 35px; width: auto; }
         .page-content { display: none; height: 100%; }
         .page-content.active { display: flex; flex-direction: column; }
@@ -74,11 +73,11 @@
         .payment-form { padding: 20px; background: #fff; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
         .payment-form button { width: 100%; padding: 15px; background-color: #29abe2; color: #fff; border: none; border-radius: 5px; font-size: 14px; font-weight: 500; text-transform: uppercase; cursor: pointer; }
         .payment-error-message { color: #dc3545; font-size: 14px; text-align: center; margin-top: 15px; display: none; }
-        #commission-page .main-content-area, #promo-codes-page .main-content-area { background-color: #fff; padding: 10px; }
-        .commission-table, .promo-code-table { width: 100%; border-collapse: collapse; font-size: 14px; color: #333; }
-        .commission-table thead th, .promo-code-table thead th { background-color: #2c3e50; color: white; padding: 12px 10px; text-align: left; font-weight: 500; }
-        .commission-table tbody tr, .promo-code-table tbody tr { border-bottom: 1px solid #e0e0e0; }
-        .commission-table tbody td, .promo-code-table tbody td { padding: 12px 10px; vertical-align: middle; }
+        #commission-page .main-content-area, #promo-codes-page .main-content-area, #player-report-page .main-content-area { background-color: #fff; padding: 10px; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 14px; color: #333; }
+        .data-table thead th { background-color: #2c3e50; color: white; padding: 12px 10px; text-align: left; font-weight: 500; }
+        .data-table tbody tr { border-bottom: 1px solid #e0e0e0; }
+        .data-table tbody td { padding: 12px 10px; vertical-align: middle; }
         .commission-main-row td:first-child { width: 40px; text-align: center; }
         .toggle-btn { height: 20px; width: 20px; background-color: #6c757d; color: white; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; line-height: 20px; }
         .toggle-btn.expanded { background-color: #7b2cbf; }
@@ -108,6 +107,8 @@
             <div id="profile-page" class="page-content"></div>
             <div id="commission-page" class="page-content"></div>
             <div id="promo-codes-page" class="page-content"></div>
+            <!-- *** අලුතින් එකතු කල Player Report Page එක *** -->
+            <div id="player-report-page" class="page-content"></div>
         </div>
     </div>
     
@@ -140,14 +141,16 @@
         
         function populateStaticHTML() {
             document.getElementById('login-page').innerHTML = `<div class="login-container"><div class="logo"><span class="brand">1XBET</span><br><span class="tagline">PARTNERS</span></div><form id="login-form"><div class="login-form-group"><input type="text" id="username" placeholder="Username (Aff ID)" required></div><div class="login-form-group"><input type="password" id="password" placeholder="Password" required></div><button type="submit" class="login-btn">Login</button><p class="error-message" id="error-message">Invalid username or password.</p></form></div>`;
-            document.getElementById('side-menu').innerHTML = `<div class="menu-nav-main"><div class="menu-header"><img src="https://i.postimg.cc/rpHkdM7D/1001086538.png" alt="1XBET Partners Logo" class="menu-logo-img"><i class="fas fa-times" id="menu-close"></i></div><nav><div class="menu-section-title">Main Menu</div><ul><li><a id="main-page-link"><i class="fas fa-home"></i> Main page</a></li><li><a id="commission-link"><i class="fas fa-dollar-sign"></i> Commission structure</a></li><li><a id="payment-history-link"><i class="fas fa-money-bill-wave"></i> Payment history</a></li></ul><div class="menu-section-title">Marketing</div><ul><li><a id="promo-codes-link"><i class="fas fa-barcode"></i> Promo codes</a></li></ul><div class="menu-section-title">Reports</div><ul><li><a id="summary-link"><i class="fas fa-chart-bar"></i> Summary</a></li></ul></nav></div><div class="menu-nav-logout"><ul><li><a id="logout-link"><i class="fas fa-sign-out-alt"></i> Log out</a></li></ul></div>`;
-            // *** වෙනස් කරන ලද HTML කොටස ***
+            // *** Side Menu එකට "Player Report" එකතු කිරීම ***
+            document.getElementById('side-menu').innerHTML = `<div class="menu-nav-main"><div class="menu-header"><img src="https://i.postimg.cc/rpHkdM7D/1001086538.png" alt="1XBET Partners Logo" class="menu-logo-img"><i class="fas fa-times" id="menu-close"></i></div><nav><div class="menu-section-title">Main Menu</div><ul><li><a id="main-page-link"><i class="fas fa-home"></i> Main page</a></li><li><a id="commission-link"><i class="fas fa-dollar-sign"></i> Commission structure</a></li><li><a id="payment-history-link"><i class="fas fa-money-bill-wave"></i> Payment history</a></li></ul><div class="menu-section-title">Marketing</div><ul><li><a id="promo-codes-link"><i class="fas fa-barcode"></i> Promo codes</a></li></ul><div class="menu-section-title">Reports</div><ul><li><a id="summary-link"><i class="fas fa-chart-bar"></i> Summary</a></li><li><a id="player-report-link"><i class="fas fa-id-card-alt"></i> Player report</a></li></ul></nav></div><div class="menu-nav-logout"><ul><li><a id="logout-link"><i class="fas fa-sign-out-alt"></i> Log out</a></li></ul></div>`;
             document.getElementById('dashboard-page').innerHTML = `<header class="header"><img src="https://i.postimg.cc/rpHkdM7D/1001086538.png" alt="1XBET Partners Logo" class="header-logo-img"><div class="header-icons"><i class="fas fa-user-circle"></i><i class="fas fa-bars" id="menu-toggle"></i></div></header><main class="main-content-area"><div class="stat-card available"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-wallet icon"></i><span>Available to withdraw</span></div></div><div class="stat-card yesterday"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-bolt icon"></i><span>Yesterday</span></div></div><div class="stat-card current-month"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-chart-line icon"></i><span>Current Month</span></div></div><div class="stat-card total"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-check icon"></i><span>Total</span></div></div><a href="#" class="refresh-button" onclick="location.reload(); return false;"><i class="fas fa-sync-alt"></i> Refresh</a></main>`;
             document.getElementById('summary-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Summary</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="summary-table"><tbody><tr><td>Currency</td><td>USD</td></tr><tr><td>Impressions</td><td id="summary-impressions">0</td></tr><tr><td>Clicks</td><td id="summary-clicks">0</td></tr><tr><td>Registrations</td><td id="summary-registrations">0</td></tr><tr><td>Registrations with deposits</td><td id="summary-reg-deposits">0</td></tr><tr><td>Profit</td><td id="summary-profit">0.00 $</td></tr><tr><td>RS</td><td>0.00 $</td></tr><tr><td>CPA</td><td>0.00 $</td></tr><tr><td>Commission</td><td id="summary-commission">0.00 $</td></tr></tbody></table></main>`;
             document.getElementById('payment-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Payment History</span><div style="width: 22px;"></div></header><main class="main-content-area"><div class="payment-form"><div class="form-group"><label for="player-id">1XBET Player ID</label><input type="text" id="player-id" placeholder="Enter Player ID"></div><button id="withdraw-button">Commission Withdraw</button><p class="payment-error-message" id="payment-error"></p></div></main>`;
             document.getElementById('profile-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Profile</span><div style="width: 22px;"></div></header><main class="main-content-area"><div class="user-display">Aff ID: <span id="profile-aff-id"></span></div><div class="profile-form"><h3>Contact information</h3><div class="form-group"><label for="profile-first-name">First name *</label><input type="text" id="profile-first-name" disabled></div><div class="form-group"><label for="profile-last-name">Last name *</label><input type="text" id="profile-last-name" disabled></div><div class="form-group"><label for="profile-phone">Phone number</label><input type="text" id="profile-phone" disabled></div><div class="form-group"><label for="profile-email">Email</label><input type="email" id="profile-email" disabled></div><p class="edit-notice">to edit contact details, please contact your manager</p><div class="form-group"><label for="profile-country">Country</label><input type="text" id="profile-country" value="Sri Lanka" disabled></div><div class="form-group"><label for="profile-language">Notifications language</label><input type="text" id="profile-language" value="English" disabled></div></div></main>`;
-            document.getElementById('commission-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Commission Structure</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="commission-table"><thead><tr><th></th><th>Currency</th><th>Commission structure</th></tr></thead><tbody><tr class="commission-main-row"><td><span class="toggle-btn" id="toggle-commission-btn">+</span></td><td>USD</td><td>Revenue Share</td></tr><tr class="details-row" id="commission-details-row"><td colspan="3"><div class="details-content"><table><tbody><tr><td>Commission group name:</td><td>USD Default</td></tr><tr><td>Start date:</td><td id="commission-start-date"></td></tr><tr><td>Description:</td><td class="description-text" id="commission-description"></td></tr><tr><td>End date:</td><td></td></tr></tbody></table></div></td></tr></tbody></table></main>`;
-            document.getElementById('promo-codes-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Promo Codes</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="promo-code-table"><thead><tr><th>Promo Code</th><th></th></tr></thead><tbody id="promo-code-list"><tr><td colspan="2" style="text-align:center; padding: 20px;">No promo codes found.</td></tr></tbody></table></main>`;
+            document.getElementById('commission-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Commission Structure</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="data-table commission-table"><thead><tr><th></th><th>Currency</th><th>Commission structure</th></tr></thead><tbody><tr class="commission-main-row"><td><span class="toggle-btn" id="toggle-commission-btn">+</span></td><td>USD</td><td>Revenue Share</td></tr><tr class="details-row" id="commission-details-row"><td colspan="3"><div class="details-content"><table><tbody><tr><td>Commission group name:</td><td>USD Default</td></tr><tr><td>Start date:</td><td id="commission-start-date"></td></tr><tr><td>Description:</td><td class="description-text" id="commission-description"></td></tr><tr><td>End date:</td><td></td></tr></tbody></table></div></td></tr></tbody></table></main>`;
+            document.getElementById('promo-codes-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Promo Codes</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="data-table"><thead><tr><th>Promo Code</th><th></th></tr></thead><tbody id="promo-code-list"><tr><td colspan="2" style="text-align:center; padding: 20px;">No promo codes found.</td></tr></tbody></table></main>`;
+            // *** Player Report Page එකේ HTML ව්‍යුහය ***
+            document.getElementById('player-report-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Player Report</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="data-table"><thead><tr><th>Player ID</th></tr></thead><tbody id="player-report-list"><tr><td style="text-align:center; padding: 20px;">Loading players...</td></tr></tbody></table></main>`;
         }
 
         function runLoginLogic() {
@@ -178,6 +181,21 @@
                     errorMsg.style.display = 'block';
                 }
             });
+        }
+        
+        // *** Player Report List එක update කරන function එක ***
+        function updatePlayerReportDisplay(playerIds) {
+            const playerList = document.getElementById('player-report-list');
+            if (!playerList) return;
+
+            if (playerIds && playerIds.length > 0) {
+                playerList.innerHTML = ''; // Clear current list
+                playerIds.forEach(id => {
+                    playerList.innerHTML += `<tr><td>${id}</td></tr>`;
+                });
+            } else {
+                playerList.innerHTML = `<tr><td style="text-align:center; padding: 20px;">No players found for this account.</td></tr>`;
+            }
         }
         
         function updateDashboardStats(user) {
@@ -238,10 +256,6 @@
                 document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
                 document.getElementById(pageId).classList.add('active');
 
-                if (pageId === 'summary-page') {
-                    updateSummaryDisplay();
-                }
-
                 document.querySelectorAll('.side-menu ul li a').forEach(a => a.classList.remove('active-link'));
                 if (linkId) {
                    const activeLink = document.getElementById(linkId);
@@ -265,10 +279,19 @@
             
             document.getElementById('logout-link').addEventListener('click', handleLogout);
             document.getElementById('main-page-link').addEventListener('click', () => showPage('dashboard-page', 'main-page-link'));
-            document.getElementById('summary-link').addEventListener('click', () => showPage('summary-page', 'summary-link'));
+            document.getElementById('summary-link').addEventListener('click', () => {
+                updateSummaryDisplay();
+                showPage('summary-page', 'summary-link');
+            });
             document.getElementById('payment-history-link').addEventListener('click', () => showPage('payment-page', 'payment-history-link'));
             document.getElementById('commission-link').addEventListener('click', () => showPage('commission-page', 'commission-link'));
             document.getElementById('promo-codes-link').addEventListener('click', () => showPage('promo-codes-page', 'promo-codes-link'));
+            
+            // *** Player Report link එක සඳහා event listener ***
+            document.getElementById('player-report-link').addEventListener('click', () => {
+                updatePlayerReportDisplay(loggedInUser.playerIds);
+                showPage('player-report-page', 'player-report-link');
+            });
             
             document.querySelectorAll('.back-link').forEach(link => { 
                 link.addEventListener('click', (e) => showPage(e.currentTarget.getAttribute('data-target'), 'main-page-link')); 
@@ -302,32 +325,18 @@
                 const userPromoCodes = loggedInUser.promoCodes;
 
                 if (userPromoCodes && userPromoCodes.length > 0) {
-                    promoList.innerHTML = ''; // Clear existing list items
+                    promoList.innerHTML = '';
                     userPromoCodes.forEach(code => {
-                        // Create a new row for each promo code
-                        promoList.innerHTML += `
-                            <tr>
-                                <td>${code}</td>
-                                <td style="text-align:right;">
-                                    <i class="fas fa-copy copy-icon" data-code="${code}" title="Copy Code"></i>
-                                </td>
-                            </tr>
-                        `;
+                        promoList.innerHTML += `<tr><td>${code}</td><td style="text-align:right;"><i class="fas fa-copy copy-icon" data-code="${code}" title="Copy Code"></i></td></tr>`;
                     });
                 } else {
-                    // Show a message if no promo codes are found
                     promoList.innerHTML = `<tr><td colspan="2" style="text-align:center; padding: 20px;">No promo codes found for this account.</td></tr>`;
                 }
                 
-                // Add event listeners to the newly created copy icons
                 promoList.querySelectorAll('.copy-icon').forEach(icon => {
                     icon.addEventListener('click', (e) => {
                         const codeToCopy = e.target.getAttribute('data-code');
-                        navigator.clipboard.writeText(codeToCopy).then(() => {
-                            showToast('Promo code copied!');
-                        }, () => {
-                            showToast('Failed to copy code.');
-                        });
+                        navigator.clipboard.writeText(codeToCopy).then(() => { showToast('Promo code copied!'); }, () => { showToast('Failed to copy code.'); });
                     });
                 });
 
@@ -351,6 +360,37 @@
                 toast.textContent = message;
                 toast.className = "show";
                 setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+            }
+
+            // *** REAL-TIME UPDATE (LIVE QUERY) සඳහා වන කොටස ***
+            try {
+                const query = new Parse.Query(PartnerAccount);
+                query.equalTo("objectId", userObjectId);
+                const subscription = await query.subscribe();
+
+                subscription.on('update', (updatedObject) => {
+                    console.log('Object updated!', updatedObject.attributes);
+                    // Update the local user data
+                    loggedInUser = { id: updatedObject.id, createdAt: updatedObject.createdAt, ...updatedObject.attributes };
+                    
+                    // Refresh all relevant parts of the UI with new data
+                    updateDashboardStats(loggedInUser);
+                    
+                    // If the player report page is currently active, update its list
+                    if (document.getElementById('player-report-page').classList.contains('active')) {
+                        updatePlayerReportDisplay(loggedInUser.playerIds);
+                    }
+                    
+                    // You can add similar checks for other pages if they need real-time updates too
+                    showToast('Account data updated in real-time!');
+                });
+
+                subscription.on('open', () => {
+                    console.log('LiveQuery subscription opened for user ' + userObjectId);
+                });
+
+            } catch (error) {
+                console.error("Error subscribing to LiveQuery:", error);
             }
             
             showPage('dashboard-page', 'main-page-link');

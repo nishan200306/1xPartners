@@ -9,80 +9,23 @@
     <!-- Parse SDK -->
     <script src="https://npmcdn.com/parse/dist/parse.min.js"></script>
     <style>
-        /* *** Splash Screen සඳහා වන CSS *** */
-        #splash-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #1e2a39;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            position: relative;
-        }
-
-        .splash-logo {
-            width: 200px;
-        }
-
-        .loader-wrapper {
-            position: absolute;
-            bottom: 80px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .loader-container {
-            display: flex;
-            gap: 12px;
-        }
-
-        .loader-icon {
-            font-family: "Font Awesome 5 Free";
-            font-weight: 900;
-            content: "\f1e3";
-            font-size: 18px;
-            color: #34495e;
-            animation: fill-up 0.5s forwards;
-            opacity: 0;
-        }
-        
+        #splash-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #1e2a39; display: flex; justify-content: center; align-items: center; z-index: 2000; position: relative; }
+        .splash-logo { width: 200px; }
+        .loader-wrapper { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); }
+        .loader-container { display: flex; gap: 12px; }
+        .loader-icon { font-family: "Font Awesome 5 Free"; font-weight: 900; content: "\f1e3"; font-size: 18px; color: #34495e; animation: fill-up 0.5s forwards; opacity: 0; }
         .loader-icon:nth-child(1) { animation-delay: 0.2s; }
         .loader-icon:nth-child(2) { animation-delay: 0.6s; }
         .loader-icon:nth-child(3) { animation-delay: 1.0s; }
         .loader-icon:nth-child(4) { animation-delay: 1.4s; }
         .loader-icon:nth-child(5) { animation-delay: 1.8s; }
-
-        @keyframes fill-up {
-            from { color: #34495e; opacity: 0.5; transform: scale(0.8); }
-            to { color: #ffffff; opacity: 1; transform: scale(1); }
-        }
-        /* ************************************** */
-
+        @keyframes fill-up { from { color: #34495e; opacity: 0.5; transform: scale(0.8); } to { color: #ffffff; opacity: 1; transform: scale(1); } }
         html, body { margin: 0; padding: 0; height: 100%; font-family: 'Roboto', sans-serif; background-color: #f0f2f5; }
-        
-        /* *** White Flash නැති කිරීමට opacity සහ transition ඉවත් කරන ලදී *** */
-        #login-page { 
-            display: none; 
-            align-items: center; 
-            justify-content: center; 
-            height: 100%; 
-            background-color: #1e2a39; 
-            padding: 20px; 
-            box-sizing: border-box;
-        }
-        #dashboard-container { 
-            display: none; 
-            height: 100%; 
-        }
-
+        #login-page { display: none; align-items: center; justify-content: center; height: 100%; background-color: #1e2a39; padding: 20px; box-sizing: border-box; }
+        #dashboard-container { display: none; height: 100%; }
         .login-container { max-width: 400px; width: 100%; padding: 40px 30px; background-color: #fff; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-        .login-container .logo { text-align: center; margin-bottom: 25px; color: #1e2a39; line-height: 1.2; }
-        .login-container .brand { font-weight: 700; font-size: 24px; letter-spacing: 1px; }
-        .login-container .tagline { font-size: 16px; }
+        .login-container .logo { text-align: center; margin-bottom: 25px; }
+        .login-logo { max-width: 220px; height: auto; margin-bottom: 10px; }
         .login-form-group { margin-bottom: 20px; }
         .login-form-group input { width: 100%; padding: 14px; border: 1px solid #ced4da; border-radius: 5px; box-sizing: border-box; font-size: 16px; }
         .login-btn { width: 100%; padding: 15px; background-color: #29abe2; color: #fff; border: none; border-radius: 5px; font-size: 16px; font-weight: 500; cursor: pointer; }
@@ -140,7 +83,7 @@
         .payment-form { padding: 20px; background: #fff; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
         .payment-form button { width: 100%; padding: 15px; background-color: #29abe2; color: #fff; border: none; border-radius: 5px; font-size: 14px; font-weight: 500; text-transform: uppercase; cursor: pointer; }
         .payment-error-message { color: #dc3545; font-size: 14px; text-align: center; margin-top: 15px; display: none; }
-        #commission-page .main-content-area, #promo-codes-page .main-content-area, #player-report-page .main-content-area { background-color: #fff; padding: 10px; }
+        #commission-page .main-content-area, #promo-codes-page .main-content-area, #player-report-page .main-content-area, #non-depositing-page .main-content-area { background-color: #fff; padding: 10px; }
         .data-table { width: 100%; border-collapse: collapse; font-size: 14px; color: #333; }
         .data-table thead th { background-color: #2c3e50; color: white; padding: 12px 10px; text-align: left; font-weight: 500; }
         .data-table tbody tr { border-bottom: 1px solid #e0e0e0; }
@@ -190,6 +133,7 @@
             <div id="commission-page" class="page-content"></div>
             <div id="promo-codes-page" class="page-content"></div>
             <div id="player-report-page" class="page-content"></div>
+            <div id="non-depositing-page" class="page-content"></div>
         </div>
     </div>
     
@@ -211,11 +155,10 @@
             const dashboardContainer = document.getElementById('dashboard-container');
             const loginPage = document.getElementById('login-page');
             
-            // *** White Flash එක නැති කරන නවතම Logic එක ***
             populateStaticHTML(); 
 
             setTimeout(() => {
-                splashScreen.style.display = 'none'; // Intro එක ක්ෂණිකව සඟවා දැමීම
+                splashScreen.style.display = 'none';
                 
                 const session = safeGetStorage(SESSION_KEY);
                 if (session) {
@@ -226,19 +169,23 @@
                     runLoginLogic();
                 }
 
-            }, 3000); // මුළු intro එකේ කාලය (තත්පර 3)
+            }, 3000);
         });
         
         function populateStaticHTML() {
-            document.getElementById('login-page').innerHTML = `<div class="login-container"><div class="logo"><span class="brand">1XBET</span><br><span class="tagline">PARTNERS</span></div><form id="login-form"><div class="login-form-group"><input type="text" id="username" placeholder="Username (Aff ID)" required></div><div class="login-form-group"><input type="password" id="password" placeholder="Password" required></div><button type="submit" class="login-btn">Login</button><p class="error-message" id="error-message">Invalid username or password.</p></form></div>`;
-            document.getElementById('side-menu').innerHTML = `<div class="menu-nav-main"><div class="menu-header"><img src="https://i.postimg.cc/rpHkdM7D/1001086538.png" alt="1XBET Partners Logo" class="menu-logo-img"><i class="fas fa-times" id="menu-close"></i></div><nav><div class="menu-section-title">Main Menu</div><ul><li><a id="main-page-link"><i class="fas fa-home"></i> Main page</a></li><li><a id="commission-link"><i class="fas fa-dollar-sign"></i> Commission structure</a></li><li><a id="payment-history-link"><i class="fas fa-money-bill-wave"></i> Payment history</a></li></ul><div class="menu-section-title">Marketing</div><ul><li><a id="promo-codes-link"><i class="fas fa-barcode"></i> Promo codes</a></li></ul><div class="menu-section-title">Reports</div><ul><li><a id="summary-link"><i class="fas fa-chart-bar"></i> Summary</a></li><li><a id="player-report-link"><i class="fas fa-id-card-alt"></i> Player report</a></li></ul></nav></div><div class="menu-nav-logout"><ul><li><a id="logout-link"><i class="fas fa-sign-out-alt"></i> Log out</a></li></ul></div>`;
+            // *** Login පිටුවේ logo එකේ image source එක වෙනස් කිරීම ***
+            document.getElementById('login-page').innerHTML = `<div class="login-container"><div class="logo"><img src="https://i.postimg.cc/fT82PP8r/1001089370.png" alt="1XBET Partners Logo" class="login-logo"></div><form id="login-form"><div class="login-form-group"><input type="text" id="username" placeholder="Username (Aff ID)" required></div><div class="login-form-group"><input type="password" id="password" placeholder="Password" required></div><button type="submit" class="login-btn">Login</button><p class="error-message" id="error-message">Invalid username or password.</p></form></div>`;
+            
+            document.getElementById('side-menu').innerHTML = `<div class="menu-nav-main"><div class="menu-header"><img src="https://i.postimg.cc/rpHkdM7D/1001086538.png" alt="1XBET Partners Logo" class="menu-logo-img"><i class="fas fa-times" id="menu-close"></i></div><nav><div class="menu-section-title">Main Menu</div><ul><li><a id="main-page-link"><i class="fas fa-home"></i> Main page</a></li><li><a id="commission-link"><i class="fas fa-dollar-sign"></i> Commission structure</a></li><li><a id="payment-history-link"><i class="fas fa-money-bill-wave"></i> Payment history</a></li></ul><div class="menu-section-title">Marketing</div><ul><li><a id="promo-codes-link"><i class="fas fa-barcode"></i> Promo codes</a></li></ul><div class="menu-section-title">Reports</div><ul><li><a id="summary-link"><i class="fas fa-chart-bar"></i> Summary</a></li><li><a id="player-report-link"><i class="fas fa-user-plus"></i> New players only</a></li><li><a id="non-depositing-link"><i class="fas fa-user-slash"></i> Non-depositing players only</a></li></ul></nav></div><div class="menu-nav-logout"><ul><li><a id="logout-link"><i class="fas fa-sign-out-alt"></i> Log out</a></li></ul></div>`;
+            
             document.getElementById('dashboard-page').innerHTML = `<header class="header"><img src="https://i.postimg.cc/rpHkdM7D/1001086538.png" alt="1XBET Partners Logo" class="header-logo-img"><div class="header-icons"><i class="fas fa-user-circle"></i><i class="fas fa-bars" id="menu-toggle"></i></div></header><main class="main-content-area"><div class="stat-card available"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-wallet icon"></i><span>Available to withdraw</span></div></div><div class="stat-card yesterday"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-bolt icon"></i><span>Yesterday</span></div></div><div class="stat-card current-month"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-chart-line icon"></i><span>Current Month</span></div></div><div class="stat-card total"><div class="stat-amount">$0.00</div><div class="stat-label"><i class="fas fa-check icon"></i><span>Total</span></div></div><a href="#" class="refresh-button" onclick="location.reload(); return false;"><i class="fas fa-sync-alt"></i> Refresh</a></main>`;
             document.getElementById('summary-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Summary</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="summary-table"><tbody><tr><td>Currency</td><td>USD</td></tr><tr><td>Impressions</td><td id="summary-impressions">0</td></tr><tr><td>Clicks</td><td id="summary-clicks">0</td></tr><tr><td>Registrations</td><td id="summary-registrations">0</td></tr><tr><td>Registrations with deposits</td><td id="summary-reg-deposits">0</td></tr><tr><td>Profit</td><td id="summary-profit">0.00 $</td></tr><tr><td>RS</td><td>0.00 $</td></tr><tr><td>CPA</td><td>0.00 $</td></tr><tr><td>Commission</td><td id="summary-commission">0.00 $</td></tr></tbody></table></main>`;
             document.getElementById('payment-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Payment History</span><div style="width: 22px;"></div></header><main class="main-content-area"><div class="payment-form"><div class="form-group"><label for="player-id">1XBET Player ID</label><input type="text" id="player-id" placeholder="Enter Player ID"></div><button id="withdraw-button">Commission Withdraw</button><p class="payment-error-message" id="payment-error"></p></div></main>`;
             document.getElementById('profile-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Profile</span><div style="width: 22px;"></div></header><main class="main-content-area"><div class="user-display">Aff ID: <span id="profile-aff-id"></span></div><div class="profile-form"><h3>Contact information</h3><div class="form-group"><label for="profile-first-name">First name *</label><input type="text" id="profile-first-name" disabled></div><div class="form-group"><label for="profile-last-name">Last name *</label><input type="text" id="profile-last-name" disabled></div><div class="form-group"><label for="profile-phone">Phone number</label><input type="text" id="profile-phone" disabled></div><div class="form-group"><label for="profile-email">Email</label><input type="email" id="profile-email" disabled></div><p class="edit-notice">to edit contact details, please contact your manager</p><div class="form-group"><label for="profile-country">Country</label><input type="text" id="profile-country" value="Sri Lanka" disabled></div><div class="form-group"><label for="profile-language">Notifications language</label><input type="text" id="profile-language" value="English" disabled></div></div></main>`;
             document.getElementById('commission-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Commission Structure</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="data-table commission-table"><thead><tr><th></th><th>Currency</th><th>Commission structure</th></tr></thead><tbody><tr class="commission-main-row"><td><span class="toggle-btn" id="toggle-commission-btn">+</span></td><td>USD</td><td>Revenue Share</td></tr><tr class="details-row" id="commission-details-row"><td colspan="3"><div class="details-content"><table><tbody><tr><td>Commission group name:</td><td>USD Default</td></tr><tr><td>Start date:</td><td id="commission-start-date"></td></tr><tr><td>Description:</td><td class="description-text" id="commission-description"></td></tr><tr><td>End date:</td><td></td></tr></tbody></table></div></td></tr></tbody></table></main>`;
             document.getElementById('promo-codes-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Promo Codes</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="data-table"><thead><tr><th>Promo Code</th><th></th></tr></thead><tbody id="promo-code-list"><tr><td colspan="2" style="text-align:center; padding: 20px;">No promo codes found.</td></tr></tbody></table></main>`;
-            document.getElementById('player-report-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Player Report</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="data-table"><thead><tr><th>Player ID</th></tr></thead><tbody id="player-report-list"><tr><td style="text-align:center; padding: 20px;">Loading players...</td></tr></tbody></table></main>`;
+            document.getElementById('player-report-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">New players only</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="data-table"><thead><tr><th>Player ID</th></tr></thead><tbody id="player-report-list"><tr><td style="text-align:center; padding: 20px;">Loading players...</td></tr></tbody></table></main>`;
+            document.getElementById('non-depositing-page').innerHTML = `<header class="header sub-page-header"><a class="back-link" data-target="dashboard-page"><i class="fas fa-arrow-left"></i></a><span class="header-title">Non-depositing players</span><div style="width: 22px;"></div></header><main class="main-content-area"><table class="data-table"><thead><tr><th>Player ID</th></tr></thead><tbody id="non-depositing-list"><tr><td style="text-align:center; padding: 20px;">Loading players...</td></tr></tbody></table></main>`;
         }
 
         function runLoginLogic() {
@@ -247,8 +194,19 @@
             loginForm.addEventListener('submit', async (e) => { e.preventDefault(); const username = document.getElementById('username').value.trim(); const password = document.getElementById('password').value; const errorMsg = document.getElementById('error-message'); errorMsg.style.display = 'none'; const query = new Parse.Query(PartnerAccount); query.equalTo("affId", username); query.equalTo("password", password); try { const foundUser = await query.first(); if (foundUser) { safeSetStorage(SESSION_KEY, JSON.stringify({ objectId: foundUser.id })); window.location.reload(); } else { errorMsg.style.display = 'block'; } } catch (error) { errorMsg.textContent = "An error occurred. Please try again."; errorMsg.style.display = 'block'; } });
         }
         
-        function updatePlayerReportDisplay(playerIds) { const playerList = document.getElementById('player-report-list'); if (!playerList) return; if (playerIds && playerIds.length > 0) { playerList.innerHTML = ''; playerIds.forEach(id => { playerList.innerHTML += `<tr><td>${id}</td></tr>`; }); } else { playerList.innerHTML = `<tr><td style="text-align:center; padding: 20px;">No players found for this account.</td></tr>`; } }
+        function updatePlayerReportDisplay(playerIds) { const playerList = document.getElementById('player-report-list'); if (!playerList) return; if (playerIds && playerIds.length > 0) { playerList.innerHTML = ''; playerIds.forEach(id => { playerList.innerHTML += `<tr><td>${id}</td></tr>`; }); } else { playerList.innerHTML = `<tr><td style="text-align:center; padding: 20px;">No new players found.</td></tr>`; } }
         
+        function updateNonDepositingPlayersDisplay(playerIds) {
+            const playerList = document.getElementById('non-depositing-list');
+            if (!playerList) return;
+            if (playerIds && playerIds.length > 0) {
+                playerList.innerHTML = '';
+                playerIds.forEach(id => { playerList.innerHTML += `<tr><td>${id}</td></tr>`; });
+            } else {
+                playerList.innerHTML = `<tr><td style="text-align:center; padding: 20px;">No non-depositing players found.</td></tr>`;
+            }
+        }
+
         function updateDashboardStats(user) { const formatCurrency = (value) => `$${(value || 0).toFixed(2)}`; const dashboardPage = document.getElementById('dashboard-page'); if (!dashboardPage) return; const profit = user.profit || 0; const commissionRate = user.commission || 0; const commissionValue = profit * (commissionRate / 100); dashboardPage.querySelector('.stat-card.available .stat-amount').textContent = formatCurrency(user.availableWithdrawal); dashboardPage.querySelector('.stat-card.yesterday .stat-amount').textContent = formatCurrency(user.yesterdayEarnings); dashboardPage.querySelector('.stat-card.current-month .stat-amount').textContent = formatCurrency(commissionValue); dashboardPage.querySelector('.stat-card.total .stat-amount').textContent = formatCurrency(commissionValue); }
 
         async function runDashboardLogic(userObjectId) {
@@ -269,12 +227,13 @@
             document.getElementById('commission-link').addEventListener('click', () => { document.getElementById('commission-description').textContent = `Commission percentage: ${loggedInUser.commission}%;\nNegative commission: Yes;\nAdministrator: 0%;`; const creationDate = new Date(loggedInUser.createdAt); document.getElementById('commission-start-date').textContent = creationDate.toISOString().split('T')[0]; showPage('commission-page', 'commission-link'); });
             document.getElementById('promo-codes-link').addEventListener('click', () => { const promoList = document.getElementById('promo-code-list'); const userPromoCodes = loggedInUser.promoCodes; if (userPromoCodes && userPromoCodes.length > 0) { promoList.innerHTML = ''; userPromoCodes.forEach(code => { promoList.innerHTML += `<tr><td>${code}</td><td style="text-align:right;"><i class="fas fa-copy copy-icon" data-code="${code}" title="Copy Code"></i></td></tr>`; }); } else { promoList.innerHTML = `<tr><td colspan="2" style="text-align:center; padding: 20px;">No promo codes found for this account.</td></tr>`; } promoList.querySelectorAll('.copy-icon').forEach(icon => { icon.addEventListener('click', (e) => { const codeToCopy = e.target.getAttribute('data-code'); navigator.clipboard.writeText(codeToCopy).then(() => { showToast('Promo code copied!'); }, () => { showToast('Failed to copy code.'); }); }); }); showPage('promo-codes-page', 'promo-codes-link'); });
             document.getElementById('player-report-link').addEventListener('click', () => { updatePlayerReportDisplay(loggedInUser.playerIds); showPage('player-report-page', 'player-report-link'); });
+            document.getElementById('non-depositing-link').addEventListener('click', () => { updateNonDepositingPlayersDisplay(loggedInUser.nonDepositingPlayerIds); showPage('non-depositing-page', 'non-depositing-link'); });
             document.querySelectorAll('.back-link').forEach(link => { link.addEventListener('click', (e) => showPage(e.currentTarget.getAttribute('data-target'), 'main-page-link')); });
             document.querySelector('#dashboard-page .fa-user-circle').addEventListener('click', () => { document.getElementById('profile-aff-id').textContent = loggedInUser.affId; document.getElementById('profile-first-name').value = loggedInUser.firstName; document.getElementById('profile-last-name').value = loggedInUser.lastName; document.getElementById('profile-email').value = loggedInUser.email; document.getElementById('profile-phone').value = loggedInUser.phone; showPage('profile-page'); });
             document.getElementById('toggle-commission-btn').addEventListener('click', (e) => { const detailsRow = document.getElementById('commission-details-row'); detailsRow.classList.toggle('expanded'); e.target.textContent = detailsRow.classList.contains('expanded') ? '−' : '+'; e.target.classList.toggle('expanded'); });
             document.getElementById('withdraw-button').addEventListener('click', () => { const paymentErrorEl = document.getElementById('payment-error'); const availableAmount = loggedInUser.availableWithdrawal || 0; paymentErrorEl.style.display = 'none'; if (availableAmount < 30) { paymentErrorEl.textContent = `Minimum withdrawal amount is $30. Your available balance is $${availableAmount.toFixed(2)}.`; paymentErrorEl.style.display = 'block'; } else { showToast('Withdrawal request submitted!'); } });
             function showToast(message) { const toast = document.getElementById('toast-message'); toast.textContent = message; toast.className = "show"; setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000); }
-            try { const query = new Parse.Query(PartnerAccount); query.equalTo("objectId", userObjectId); const subscription = await query.subscribe(); subscription.on('update', (updatedObject) => { console.log('Object updated!', updatedObject.attributes); loggedInUser = { id: updatedObject.id, createdAt: updatedObject.createdAt, ...updatedObject.attributes }; updateDashboardStats(loggedInUser); if (document.getElementById('player-report-page').classList.contains('active')) { updatePlayerReportDisplay(loggedInUser.playerIds); } showToast('Account data updated in real-time!'); }); subscription.on('open', () => { console.log('LiveQuery subscription opened for user ' + userObjectId); }); } catch (error) { console.error("Error subscribing to LiveQuery:", error); }
+            try { const query = new Parse.Query(PartnerAccount); query.equalTo("objectId", userObjectId); const subscription = await query.subscribe(); subscription.on('update', (updatedObject) => { console.log('Object updated!', updatedObject.attributes); loggedInUser = { id: updatedObject.id, createdAt: updatedObject.createdAt, ...updatedObject.attributes }; updateDashboardStats(loggedInUser); if (document.getElementById('player-report-page').classList.contains('active')) { updatePlayerReportDisplay(loggedInUser.playerIds); } if (document.getElementById('non-depositing-page').classList.contains('active')) { updateNonDepositingPlayersDisplay(loggedInUser.nonDepositingPlayerIds); } showToast('Account data updated in real-time!'); }); subscription.on('open', () => { console.log('LiveQuery subscription opened for user ' + userObjectId); }); } catch (error) { console.error("Error subscribing to LiveQuery:", error); }
             showPage('dashboard-page', 'main-page-link');
         }
     </script>
